@@ -1,0 +1,351 @@
+:root {
+    --bg-color: #323437;
+    --main-color: #e2b714;
+    --caret-color: #e2b714;
+    --sub-color: #646669;
+    --sub-alt-color: #2c2e31;
+    --text-color: #d1d0c5;
+    --error-color: #ca4754;
+    --error-extra-color: #7e2a33;
+    --colorful-error-color: #ca4754;
+    --colorful-error-extra-color: #7e2a33;
+    --font-family: 'Roboto Mono', monospace;
+}
+
+.light-theme {
+    --bg-color: #ffffff;
+    --main-color: #000000;
+    --caret-color: #000000;
+    --sub-color: #999999;
+    --sub-alt-color: #f0f0f0;
+    --text-color: #333333;
+    --error-color: #ff0000;
+    --error-extra-color: #cc0000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+#app {
+    width: 100%;
+    max-width: 1000px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    height: 100%;
+}
+
+/* Header & Config */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--sub-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo .highlight {
+    color: var(--text-color);
+}
+
+.config-bar {
+    display: flex;
+    background: var(--sub-alt-color);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.config-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.divider {
+    width: 2px;
+    height: 1rem;
+    background-color: var(--bg-color);
+}
+
+.config-btn {
+    background: none;
+    border: none;
+    color: var(--sub-color);
+    cursor: pointer;
+    font-family: inherit;
+    transition: color 0.2s;
+}
+
+.config-btn:hover {
+    color: var(--text-color);
+}
+
+.config-btn.active {
+    color: var(--main-color);
+}
+
+.theme-toggle button {
+    background: none;
+    border: none;
+    color: var(--sub-color);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.theme-toggle button:hover {
+    color: var(--text-color);
+}
+
+/* Main Typing Area */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    gap: 2rem;
+}
+
+.stats-live {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    font-size: 1.5rem;
+    color: var(--main-color);
+}
+
+.typing-area-container {
+    position: relative;
+    width: 100%;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    height: 150px; /* Limit height to show ~3 lines */
+    overflow: hidden;
+    user-select: none;
+}
+
+.words {
+    color: var(--sub-color);
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.word {
+    margin-right: 0.6em;
+    display: flex;
+    border-bottom: 2px solid transparent;
+}
+
+.letter {
+    position: relative;
+}
+
+.letter.correct {
+    color: var(--text-color);
+}
+
+.letter.incorrect {
+    color: var(--error-color);
+}
+
+.letter.active::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 5%;
+    height: 90%;
+    width: 2px;
+    background-color: var(--caret-color);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.words-input {
+    position: absolute;
+    opacity: 0;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* Virtual Keyboard */
+.keyboards-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 0.5rem;
+}
+
+.keyboard-space {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.key {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    background-color: var(--sub-alt-color);
+    color: var(--sub-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: background-color 0.1s, color 0.1s;
+}
+
+.space-key {
+    width: 300px;
+}
+
+.key.active {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: var(--sub-color);
+    font-size: 0.8rem;
+}
+
+footer span {
+    background-color: var(--sub-alt-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    color: var(--text-color);
+}
+
+/* Results Screen */
+#results-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.results-container {
+    background-color: var(--bg-color);
+    padding: 3rem;
+    border-radius: 16px;
+    width: 80%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.results-container h2 {
+    color: var(--sub-color);
+    font-size: 1.5rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 2rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    color: var(--sub-color);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--main-color);
+}
+
+.stat-value.big {
+    font-size: 4rem;
+}
+
+.chart-container {
+    width: 100%;
+    height: 300px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.action-btn {
+    background: var(--sub-alt-color);
+    border: none;
+    color: var(--text-color);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background 0.2s;
+}
+
+.action-btn:hover {
+    background: var(--sub-color);
+}

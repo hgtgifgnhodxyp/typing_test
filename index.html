@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">type<span class="highlight">test</span></div>
+            <nav class="config-bar">
+                <div class="config-group" id="mode-config">
+                    <button class="config-btn active" data-mode="mixed">mixed</button>
+                    <button class="config-btn" data-mode="caps">caps</button>
+                    <button class="config-btn" data-mode="numbers">numbers</button>
+                    <button class="config-btn" data-mode="random">random</button>
+                </div>
+                <div class="divider"></div>
+                <div class="config-group" id="time-config">
+                    <button class="config-btn active" data-time="60">1m</button>
+                    <button class="config-btn" data-time="180">3m</button>
+                    <button class="config-btn" data-time="300">5m</button>
+                    <button class="config-btn" data-time="600">10m</button>
+                </div>
+            </nav>
+            <div class="theme-toggle">
+                <button id="theme-btn" aria-label="Toggle Theme">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="stats-live">
+                <div class="timer" id="timer">60</div>
+            </div>
+
+            <div class="typing-area-container">
+                <div id="caret" class="caret"></div>
+                <div id="words" class="words"></div>
+            </div>
+            
+            <input type="text" id="wordsInput" class="words-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+            <div class="keyboards-container">
+                <div class="keyboard" id="keyboard">
+                    <!-- Row 1 -->
+                    <div class="key" data-key="q">q</div>
+                    <div class="key" data-key="w">w</div>
+                    <div class="key" data-key="e">e</div>
+                    <div class="key" data-key="r">r</div>
+                    <div class="key" data-key="t">t</div>
+                    <div class="key" data-key="y">y</div>
+                    <div class="key" data-key="u">u</div>
+                    <div class="key" data-key="i">i</div>
+                    <div class="key" data-key="o">o</div>
+                    <div class="key" data-key="p">p</div>
+                    <!-- Row 2 -->
+                    <div class="key" data-key="a">a</div>
+                    <div class="key" data-key="s">s</div>
+                    <div class="key" data-key="d">d</div>
+                    <div class="key" data-key="f">f</div>
+                    <div class="key" data-key="g">g</div>
+                    <div class="key" data-key="h">h</div>
+                    <div class="key" data-key="j">j</div>
+                    <div class="key" data-key="k">k</div>
+                    <div class="key" data-key="l">l</div>
+                    <!-- Row 3 -->
+                    <div class="key" data-key="z">z</div>
+                    <div class="key" data-key="x">x</div>
+                    <div class="key" data-key="c">c</div>
+                    <div class="key" data-key="v">v</div>
+                    <div class="key" data-key="b">b</div>
+                    <div class="key" data-key="n">n</div>
+                    <div class="key" data-key="m">m</div>
+                </div>
+                <div class="keyboard-space">
+                    <div class="key space-key" data-key=" "></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <span>tab</span> to restart
+            </div>
+        </footer>
+    </div>
+
+    <div id="results-screen" class="hidden">
+        <div class="results-container">
+            <h2>Result</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">wpm</div>
+                    <div class="stat-value big" id="wpm-val">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">acc</div>
+                    <div class="stat-value big" id="acc-val">0%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">raw</div>
+                    <div class="stat-value" id="raw-val">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">characters</div>
+                    <div class="stat-value" id="char-val">0/0/0/0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">time</div>
+                    <div class="stat-value" id="time-val">60s</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="wpmChart"></canvas>
+            </div>
+            <div class="actions">
+                <button id="restart-btn" class="action-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
